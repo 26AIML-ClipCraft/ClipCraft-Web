@@ -1,0 +1,42 @@
+.DS_Store
+
+.env
+.env.local
+
+.venv/
+__pycache__/
+*.mp4
+!clipcraft-web/e2e/fixtures/sample.mp4
+!clipcraft-web/e2e/fixtures/long.mp4
+
+ClipCraft-AI/
+
+# 외부 GPU 서버 접속 정보 (비밀번호 포함, 커밋 금지)
+.server-access.local
+
+# Playwright 결과물
+clipcraft-web/test-results/
+
+# GPU 프로세스 간 잠금 파일
+gpu-server/.gpu.lock
+
+# 로컬 DB
+backend/data/*.db
+
+# 영상에서 뽑는 미리보기 프레임 캐시
+backend/data/frames/
+
+# 중복 업로드 비교용 영상 지문 캐시
+backend/data/fingerprints/
+
+# 의존성·빌드 산출물
+node_modules/
+dist/
+.pytest_cache/
+.mypy_cache/
+
+# 서버 데이터(업로드 영상, 캐시, DB 등) — 커밋 금지
+backend/data/*
+!backend/data/.gitkeep
+.clip_cache/
+backend/.clip_cache/

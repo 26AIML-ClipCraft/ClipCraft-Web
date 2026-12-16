@@ -1,0 +1,30 @@
+# 운영 배포용: docker compose -f docker-compose.prod.yml up -d --build
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      GPU_SERVER_URL: ${GPU_SERVER_URL:-http://host.docker.internal:8001}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in .env}
+      DATABASE_URL: ${DATABASE_URL:-}
+      DEMO_USER_EMAILS: ${DEMO_USER_EMAILS:-}
+    volumes:
+      # SQLite(DATABASE_URL 비움) 사용 시 계정·프로젝트가 재빌드 후에도 남도록 보존
+      - ./backend/data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    expose:
+      - "8000"
+
+  frontend:
+    build:
+      context: ./clipcraft-web
+      dockerfile: Dockerfile.prod
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend

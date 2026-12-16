@@ -1,0 +1,16 @@
+# ClipCraft GPU 서버 requirements
+# Python 3.14.3 환경 기준 (pip3 list 기반 실제 설치 버전)
+
+# --- GPU API 서버 ---
+fastapi==0.135.3
+uvicorn==0.43.0
+pydantic==2.12.5
+python-multipart==0.0.24
+python-dotenv
+
+# --- 오디오·영상 처리 ---
+imageio-ffmpeg==0.6.0
+torch==2.11.0
+
+# --- 공통 의존성 ---
+numpy==2.4.3
